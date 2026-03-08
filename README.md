@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Database-Driven Blog with Comments
+Life Hacks is a full‑stack blog application built with Next.js, PostgreSQL, and Tailwind CSS. It allows users to browse helpful tips, filter posts by category, create new posts, and leave comments.
 
-## Getting Started
+## Features
+- Filter posts by category (Productivity, Health, Education, Finance)
+- Create new posts with a title, content, and category
+- View individual posts with full details
+- Add comments to posts
+- Delete posts using server actions
 
-First, run the development server:
+## Components
+- `Header.jsx` Global navigation bar used across all pages
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `AddComment.jsx` Form for submitting comments on a post
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `Comments.jsx` Displays all comments for a post
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- `DeleteButton.jsx` – Handles deleting posts 
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it works
+- The app uses a Next.js App Router, which maps folders directly to routes. 
+- A PostgreSQL database stores posts and comments, and server actions handle creating and deleting data securely on the server.
 
-## Learn More
+## What I learned
+- How to structure a project using the Next.js App Router
 
-To learn more about Next.js, take a look at the following resources:
+## Things I found difficult
+- Understanding the differences between Server Components and Client Componenets in Next.js
+- Fetching data from the PostgreSQL database inside server components.
+- Managing foreign key relationships between posts and comments.
+- Filtering posts by category using query parameters.
+- Debugging Next.js errors like `searchParams` being a Promise and needing `await`.
+- Applying Tailwind CSS styling to make the interface look clean and readable.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How to run it 
+- Clone the repository
+- Install the dependencies with `npm install`
+- Run server with `npm run dev`
+- Open in browser at `http://localhost:3000`
